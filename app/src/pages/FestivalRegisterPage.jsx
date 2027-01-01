@@ -36,8 +36,8 @@ import { MascotSticker } from '../components/FloatingStickers';
 import { apiRequest } from '../services/api';
 
 const FESTIVAL_DAYS = [
-  { id: '2027-05-29', label: 'Day 1 • Sabtu, 29 Mei 2027', highlight: 'Guyon Waton, Aftershine, Hendra Kumbara' },
-  { id: '2027-05-30', label: 'Day 2 • Minggu, 30 Mei 2027', highlight: 'GME, Perunggu, The Changcuters' },
+  { id: '2027-05-29', label: 'Day 1 • Sabtu, 29 Mei 2027', highlight: 'Food Bazaar, Lomba Anak & Sempoa, Chef Demo & Surprise Guest Stars' },
+  { id: '2027-05-30', label: 'Day 2 • Minggu, 30 Mei 2027', highlight: 'Sriboga Run 5K & 10K, Zumba, Chef Demo & Surprise Guest Stars' },
 ];
 
 const FALLBACK_FESTIVAL_CATS = [
@@ -334,7 +334,7 @@ export default function FestivalRegisterPage() {
               <img
                 src="./images/tiket-anak-gratis.jpg"
                 alt="Tiket Anak Gratis untuk tinggi badan maksimal 120 cm"
-                className="w-full md:w-80 rounded-2xl border-2 border-emerald-600 object-cover shrink-0"
+                className="w-full md:w-80 rounded-2xl object-cover shrink-0"
               />
               <div className="space-y-2 text-center md:text-left">
                 <span className="inline-block bg-emerald-100 text-emerald-800 border border-emerald-300 font-mono text-[11px] font-bold uppercase px-3 py-1 rounded-full">

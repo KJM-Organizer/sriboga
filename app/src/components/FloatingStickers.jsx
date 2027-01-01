@@ -58,26 +58,26 @@ export function IngredientSticker({
   );
 }
 
-export function WheatopiaPills({ className = '' }) {
+export function WheatopiaPills({ className = '', arc = false }) {
   const pills = [
-    { label: 'FOOD', bg: 'bg-red-600', icon: Utensils },
-    { label: 'MUSIC', bg: 'bg-blue-600', icon: Music },
-    { label: 'SPORT', bg: 'bg-emerald-600', icon: Footprints },
-    { label: 'FAMILY', bg: 'bg-orange-500', icon: Users },
-    { label: 'EXPERIENCE', bg: 'bg-indigo-600', icon: Sparkles },
+    { label: 'FOOD', bg: 'bg-red-600', icon: Utensils, arcClass: 'sm:relative sm:top-12' },
+    { label: 'MUSIC', bg: 'bg-blue-600', icon: Music, arcClass: 'sm:relative sm:top-5' },
+    { label: 'SPORT', bg: 'bg-emerald-600', icon: Footprints, arcClass: 'sm:relative sm:top-0' },
+    { label: 'FAMILY', bg: 'bg-orange-500', icon: Users, arcClass: 'sm:relative sm:top-5' },
+    { label: 'EXPERIENCE', bg: 'bg-indigo-600', icon: Sparkles, arcClass: 'sm:relative sm:top-12' },
   ];
 
   return (
-    <div className={`flex flex-wrap gap-2 ${className}`}>
+    <div className={`flex flex-wrap items-center justify-center gap-2.5 ${arc ? 'sm:gap-12 sm:pb-12' : 'sm:gap-4'} ${className}`}>
       {pills.map((p, i) => {
         const Icon = p.icon;
         return (
           <motion.span
             key={p.label}
-            initial={{ opacity: 0, x: 14 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.25 + i * 0.06 }}
-            className={`${p.bg} text-white border-2 border-white rounded-full px-3 py-1 text-[11px] font-mono font-extrabold tracking-wider inline-flex items-center gap-1.5 shadow-md`}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 + i * 0.06 }}
+            className={`${p.bg} ${arc ? p.arcClass : ''} text-white border-2 border-white rounded-full px-3.5 py-1 text-[11px] font-mono font-extrabold tracking-wider inline-flex items-center gap-1.5 shadow-md`}
           >
             <Icon className="w-3.5 h-3.5" />
             <span>{p.label}</span>
@@ -118,7 +118,7 @@ export function WheatopiaStamp({ className = '' }) {
           fontSize="11"
           fontWeight="700"
         >
-          29-30 MAY 27
+          FESTIVAL
         </text>
       </svg>
     </motion.div>

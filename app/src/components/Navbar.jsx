@@ -5,7 +5,6 @@ import {
   ChevronDown,
   LogOut,
   Menu,
-  Sparkles,
   Ticket,
   Trophy,
   User,
@@ -38,13 +37,22 @@ const ACTIVITIES_DROPDOWN = [
 
 const LANDING_NAV = [
   { label: 'Overview', href: '#overview' },
-  { label: 'Lineup & Rundown', href: '#rundown' },
-  { label: 'Gallery', href: '#gallery' },
+  { label: 'Guest Stars', href: '#guest-stars' },
   { label: 'FAQ', href: '#faq' },
+];
+
+const TRACKED_SECTIONS = [
+  '#overview',
+  '#festival-tickets',
+  '#activities',
+  '#guest-stars',
+  '#sriboga-run',
+  '#faq',
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activitiesOpen, setActivitiesOpen] = useState(false);
   const [mobileActivitiesOpen, setMobileActivitiesOpen] = useState(false);
@@ -59,11 +67,31 @@ export default function Navbar() {
   const myTickets = getTicketsForUser(user);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 36);
+
+      if (location.pathname !== '/') {
+        setActiveSection('');
+        return;
+      }
+
+      const scrollMarker = window.scrollY + 150;
+      let current = '';
+      for (const selector of TRACKED_SECTIONS) {
+        const el = document.querySelector(selector);
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top + window.scrollY;
+        if (scrollMarker >= top) {
+          current = selector;
+        }
+      }
+      setActiveSection(current);
+    };
+
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [location.pathname]);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -109,6 +137,9 @@ export default function Navbar() {
   };
 
   const solidHeader = !isLanding || scrolled;
+  const isActivitiesActive =
+    isLanding &&
+    ['#festival-tickets', '#sriboga-run', '#activities'].includes(activeSection);
 
   return (
     <header
@@ -118,21 +149,15 @@ export default function Navbar() {
           : 'bg-gradient-to-b from-festival-navy/75 to-transparent py-4'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
-        {/* Brand */}
-        <Link to="/" className="flex items-center gap-3 group shrink-0">
-          <div className="bg-white rounded-xl px-2.5 py-1.5 border-2 border-festival-yellow shadow-sm transition-transform group-hover:scale-105">
+      <div className="max-w-[1264px] mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
+        {/* Brand Logo Only */}
+        <Link to="/" className="flex items-center group shrink-0">
+          <div className="transition-transform group-hover:scale-105">
             <img
               src="./images/sriboga-logo.png"
               alt="Sriboga Festival 2027"
-              className="h-7 sm:h-8 w-auto object-contain"
+              className="h-10 sm:h-12 w-auto object-contain"
             />
-          </div>
-          <div className="hidden sm:block text-white leading-tight">
-            <p className="font-display text-base tracking-wide">SRIBOGA FESTIVAL</p>
-            <p className="text-[10px] font-mono text-festival-yellow uppercase tracking-widest">
-              Wheatopia • 2027
-            </p>
           </div>
         </Link>
 
@@ -141,10 +166,18 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => handleSectionLink('#overview')}
-            className="relative group text-sm font-semibold text-white/90 hover:text-festival-yellow transition-colors py-1"
+            className={`relative group text-sm font-semibold transition-colors py-1 ${
+              isLanding && activeSection === '#overview'
+                ? 'text-festival-yellow font-bold'
+                : 'text-white/90 hover:text-festival-yellow'
+            }`}
           >
             Overview
-            <span className="absolute left-0 -bottom-0.5 h-0.5 w-0 bg-festival-yellow transition-all duration-300 group-hover:w-full rounded-full" />
+            <span
+              className={`absolute left-0 -bottom-0.5 h-0.5 bg-festival-yellow transition-all duration-300 rounded-full ${
+                isLanding && activeSection === '#overview' ? 'w-full' : 'w-0 group-hover:w-full'
+              }`}
+            />
           </button>
 
           {/* Activities Dropdown */}
@@ -158,7 +191,11 @@ export default function Navbar() {
               type="button"
               onClick={() => setActivitiesOpen((prev) => !prev)}
               aria-expanded={activitiesOpen}
-              className="relative group inline-flex items-center gap-1 text-sm font-semibold text-white/90 hover:text-festival-yellow transition-colors py-1"
+              className={`relative group inline-flex items-center gap-1 text-sm font-semibold transition-colors py-1 ${
+                isActivitiesActive
+                  ? 'text-festival-yellow font-bold'
+                  : 'text-white/90 hover:text-festival-yellow'
+              }`}
             >
               <span>Activities</span>
               <ChevronDown
@@ -166,7 +203,11 @@ export default function Navbar() {
                   activitiesOpen ? 'rotate-180 text-festival-yellow' : ''
                 }`}
               />
-              <span className="absolute left-0 -bottom-0.5 h-0.5 w-0 bg-festival-yellow transition-all duration-300 group-hover:w-full rounded-full" />
+              <span
+                className={`absolute left-0 -bottom-0.5 h-0.5 bg-festival-yellow transition-all duration-300 rounded-full ${
+                  isActivitiesActive ? 'w-full' : 'w-0 group-hover:w-full'
+                }`}
+              />
             </button>
 
             <AnimatePresence>
@@ -181,14 +222,23 @@ export default function Navbar() {
                   <div className="bg-white text-festival-navy border-2 border-festival-navy rounded-2xl shadow-sticker p-2 space-y-1">
                     {ACTIVITIES_DROPDOWN.map((sub, idx) => {
                       const Icon = sub.icon;
+                      const subActive = isLanding && activeSection === sub.href;
                       return (
                         <button
                           key={sub.href}
                           type="button"
                           onClick={() => handleSectionLink(sub.href)}
-                          className="w-full text-left flex items-start gap-3 px-3 py-2.5 rounded-xl hover:bg-festival-cream-warm transition-colors group"
+                          className={`w-full text-left flex items-start gap-3 px-3 py-2.5 rounded-xl transition-colors group ${
+                            subActive ? 'bg-festival-yellow/40' : 'hover:bg-festival-cream-warm'
+                          }`}
                         >
-                          <div className="w-8 h-8 rounded-lg bg-festival-yellow/40 border border-festival-navy/20 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-festival-orange group-hover:text-white transition-colors">
+                          <div
+                            className={`w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
+                              subActive
+                                ? 'bg-festival-orange text-white border-festival-navy'
+                                : 'bg-festival-yellow/40 border-festival-navy/20 group-hover:bg-festival-orange group-hover:text-white'
+                            }`}
+                          >
                             <Icon className="w-4 h-4" />
                           </div>
                           <div>
@@ -208,24 +258,43 @@ export default function Navbar() {
             </AnimatePresence>
           </div>
 
-          {LANDING_NAV.slice(1).map((item) => (
-            <button
-              key={item.href}
-              type="button"
-              onClick={() => handleSectionLink(item.href)}
-              className="relative group text-sm font-semibold text-white/90 hover:text-festival-yellow transition-colors py-1"
-            >
-              {item.label}
-              <span className="absolute left-0 -bottom-0.5 h-0.5 w-0 bg-festival-yellow transition-all duration-300 group-hover:w-full rounded-full" />
-            </button>
-          ))}
+          {LANDING_NAV.slice(1).map((item) => {
+            const isActive = isLanding && activeSection === item.href;
+            return (
+              <button
+                key={item.href}
+                type="button"
+                onClick={() => handleSectionLink(item.href)}
+                className={`relative group text-sm font-semibold transition-colors py-1 ${
+                  isActive
+                    ? 'text-festival-yellow font-bold'
+                    : 'text-white/90 hover:text-festival-yellow'
+                }`}
+              >
+                {item.label}
+                <span
+                  className={`absolute left-0 -bottom-0.5 h-0.5 bg-festival-yellow transition-all duration-300 rounded-full ${
+                    isActive ? 'w-full' : 'w-0 group-hover:w-full'
+                  }`}
+                />
+              </button>
+            );
+          })}
 
           <Link
             to="/festival-register"
-            className="relative group text-sm font-bold text-festival-yellow hover:text-white transition-colors py-1"
+            className={`relative group text-sm font-bold transition-colors py-1 ${
+              location.pathname === '/festival-register'
+                ? 'text-festival-yellow'
+                : 'text-festival-yellow hover:text-white'
+            }`}
           >
             Tiket Festival
-            <span className="absolute left-0 -bottom-0.5 h-0.5 w-0 bg-white transition-all duration-300 group-hover:w-full rounded-full" />
+            <span
+              className={`absolute left-0 -bottom-0.5 h-0.5 bg-festival-yellow transition-all duration-300 rounded-full ${
+                location.pathname === '/festival-register' ? 'w-full' : 'w-0 group-hover:w-full'
+              }`}
+            />
           </Link>
         </nav>
 
@@ -279,9 +348,8 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => handleJoinRun('5k')}
-            className="flex items-center gap-2 bg-festival-orange hover:bg-festival-orange-dark text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full border-2 border-festival-yellow shadow-md transition-all hover:scale-105 active:scale-95"
+            className="flex items-center gap-2 bg-festival-orange hover:bg-festival-orange-dark text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full border-2 border-festival-yellow shadow-md transition-all hover:scale-105 active:scale-95"
           >
-            <Sparkles className="w-4 h-4 text-festival-yellow" />
             <span>Join Sriboga Run</span>
           </button>
         </div>
@@ -328,7 +396,11 @@ export default function Navbar() {
                         key={sub.href}
                         type="button"
                         onClick={() => handleSectionLink(sub.href)}
-                        className="w-full text-left text-xs font-semibold text-white/90 hover:text-festival-yellow bg-white/10 rounded-lg px-3 py-2"
+                        className={`w-full text-left text-xs font-semibold rounded-lg px-3 py-2 ${
+                          isLanding && activeSection === sub.href
+                            ? 'bg-festival-orange text-white'
+                            : 'text-white/90 hover:text-festival-yellow bg-white/10'
+                        }`}
                       >
                         {idx + 1}. {sub.label} — <span className="opacity-75">{sub.desc}</span>
                       </button>
@@ -343,7 +415,11 @@ export default function Navbar() {
                     key={item.href}
                     type="button"
                     onClick={() => handleSectionLink(item.href)}
-                    className="text-left text-sm font-semibold text-white/90 hover:text-festival-yellow bg-white/5 rounded-xl px-3.5 py-2.5"
+                    className={`text-left text-sm font-semibold rounded-xl px-3.5 py-2.5 ${
+                      isLanding && activeSection === item.href
+                        ? 'bg-festival-yellow text-festival-navy font-bold'
+                        : 'text-white/90 hover:text-festival-yellow bg-white/5'
+                    }`}
                   >
                     {item.label}
                   </button>
@@ -389,7 +465,6 @@ export default function Navbar() {
                 onClick={() => handleJoinRun('5k')}
                 className="w-full flex items-center justify-center gap-2 bg-festival-orange text-white font-bold text-sm py-3 rounded-2xl border-2 border-festival-yellow"
               >
-                <Sparkles className="w-4 h-4 text-festival-yellow" />
                 <span>Beli Tiket Sriboga Run</span>
               </button>
             </div>

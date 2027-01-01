@@ -68,80 +68,6 @@ export const CELEBRITY_CHEFS = [
   },
 ];
 
-export const GUEST_STARS = {
-  day1: {
-    label: 'Day 1 • Sabtu, 29 Mei 2027',
-    theme: 'Family, Competition, Culinary & Pop Music',
-    artists: [
-      { name: 'Guyon Waton', genre: 'Pop Jawa / Koplo' },
-      { name: 'Aftershine', genre: 'Pop Ambyar' },
-      { name: 'Hendra Kumbara', genre: 'Pop Nusantara' },
-    ],
-  },
-  day2: {
-    label: 'Day 2 • Minggu, 30 Mei 2027',
-    theme: 'Sportainment, Culinary & Live Music',
-    artists: [
-      { name: 'Perunggu', genre: 'Rock Alternatif / Indie' },
-      { name: 'Good Morning Everyone (GME)', genre: 'Pop Indie Semarang' },
-      { name: 'The Changcuters', genre: 'Rock & Roll' },
-    ],
-  },
-};
-
-export const RUNDOWN_DATA = {
-  day1: {
-    title: 'DAY 1 — SABTU, 29 MEI 2027',
-    subtitle: 'Family, Competition, Culinary & Pop Music',
-    items: [
-      { no: 1, time: '08.00 – 09.00', duration: '60 mnt', activity: 'Open Gate & Early Entry', tag: 'Gate' },
-      { no: 2, time: '09.00 – 09.30', duration: '30 mnt', activity: 'Opening Ceremony', tag: 'Stage' },
-      { no: 3, time: '09.30 – 11.00', duration: '90 mnt', activity: 'Lomba Kreativitas Anak TK & SD', tag: 'Kompetisi' },
-      { no: 4, time: '09.30 – 12.00', duration: '150 mnt', activity: 'Lomba Sempoa (Tingkat Provinsi Jawa Tengah)', tag: 'Kompetisi' },
-      { no: 5, time: '11.00 – 12.30', duration: '90 mnt', activity: 'Kompetisi Marching Band Anak (TK & SD)', tag: 'Kompetisi' },
-      { no: 6, time: '12.30 – 13.00', duration: '30 mnt', activity: 'Ishoma & Festival Exploration (8 Tenant)', tag: 'Culinary' },
-      { no: 7, time: '13.00 – 14.00', duration: '60 mnt', activity: 'Baking Demo Celebrity Chef: Chef Achen & Tintin Reyner', tag: 'Chef', highlight: true },
-      { no: 8, time: '14.00 – 15.00', duration: '60 mnt', activity: 'Noraebang & K-Pop Community', tag: 'Community' },
-      { no: 9, time: '15.00 – 15.30', duration: '30 mnt', activity: 'Awarding Competition', tag: 'Stage' },
-      { no: 10, time: '15.30 – 16.00', duration: '30 mnt', activity: 'Interactive Games & Sponsor Activation', tag: 'Fun' },
-      { no: 11, time: '16.00 – 17.30', duration: '90 mnt', activity: 'Regular Entry & Local Music Performance', tag: 'Music' },
-      { no: 12, time: '17.30 – 18.30', duration: '60 mnt', activity: 'Ishoma & Stage Preparation', tag: 'Break' },
-      { no: 13, time: '18.30 – 19.00', duration: '30 mnt', activity: 'Opening Band', tag: 'Music' },
-      { no: 14, time: '19.00 – 20.00', duration: '60 mnt', activity: 'Guest Star Day 1 — Hendra Kumbara & Aftershine', tag: 'Guest Star', highlight: true },
-      { no: 15, time: '20.00 – 20.30', duration: '30 mnt', activity: 'Sponsor Activation & Changeover', tag: 'Stage' },
-      { no: 16, time: '20.30 – 21.30', duration: '60 mnt', activity: 'Guest Star Day 1 — Guyon Waton', tag: 'Guest Star', highlight: true },
-      { no: 17, time: '21.30 – 22.00', duration: '30 mnt', activity: 'Closing Day 1', tag: 'Stage' },
-    ],
-  },
-  day2: {
-    title: 'DAY 2 — MINGGU, 30 MEI 2027',
-    subtitle: 'Sportainment, Culinary & Live Music',
-    items: [
-      { no: 1, time: '04.30 – 05.30', duration: '60 mnt', activity: 'Runner Gathering & Registration Check', tag: 'Run' },
-      { no: 2, time: '05.30 – 06.00', duration: '30 mnt', activity: 'Warm Up & Preparation', tag: 'Run' },
-      { no: 3, time: '06.00 – 06.15', duration: '15 mnt', activity: 'Flag Off Sriboga Run 10K & 5K', tag: 'Run', highlight: true },
-      { no: 4, time: '06.15 – 08.30', duration: '135 mnt', activity: 'Sriboga Run & Finisher Activities', tag: 'Run' },
-      { no: 5, time: '06.30 – 07.30', duration: '60 mnt', activity: 'Zumba Party (High-Energy Group Workout)', tag: 'Sport' },
-      { no: 6, time: '07.30 – 08.30', duration: '60 mnt', activity: 'Inside Flow (Mindful Movement Experience)', tag: 'Sport' },
-      { no: 7, time: '08.30 – 09.00', duration: '30 mnt', activity: 'Awarding Sriboga Run (Podium 10K, Best 5K & Best Costume)', tag: 'Award', highlight: true },
-      { no: 8, time: '09.00 – 10.00', duration: '60 mnt', activity: 'Morning Guest Star — Good Morning Everyone (GME)', tag: 'Guest Star', highlight: true },
-      { no: 9, time: '10.00 – 11.00', duration: '60 mnt', activity: 'Open Festival & Culinary Exploration (8 Tenant)', tag: 'Culinary' },
-      { no: 10, time: '11.00 – 12.00', duration: '60 mnt', activity: 'Baking Competition', tag: 'Kompetisi' },
-      { no: 11, time: '12.00 – 13.00', duration: '60 mnt', activity: 'Ishoma', tag: 'Break' },
-      { no: 12, time: '13.00 – 14.00', duration: '60 mnt', activity: 'Baking Demo Celebrity Chef: Chef Achen & Tintin Reyner', tag: 'Chef', highlight: true },
-      { no: 13, time: '14.00 – 15.00', duration: '60 mnt', activity: 'Family Games & Community Activation', tag: 'Fun' },
-      { no: 14, time: '15.00 – 16.00', duration: '60 mnt', activity: 'Sponsor Activation & Entertainment', tag: 'Stage' },
-      { no: 15, time: '16.00 – 17.30', duration: '90 mnt', activity: 'Regular Entry & Local Music Performance', tag: 'Music' },
-      { no: 16, time: '17.30 – 18.30', duration: '60 mnt', activity: 'Ishoma & Stage Preparation', tag: 'Break' },
-      { no: 17, time: '18.30 – 19.00', duration: '30 mnt', activity: 'Opening Band', tag: 'Music' },
-      { no: 18, time: '19.00 – 20.00', duration: '60 mnt', activity: 'Guest Star Day 2 — Perunggu', tag: 'Guest Star', highlight: true },
-      { no: 19, time: '20.00 – 20.30', duration: '30 mnt', activity: 'Sponsor Activation & Changeover', tag: 'Stage' },
-      { no: 20, time: '20.30 – 21.30', duration: '60 mnt', activity: 'Guest Star Finale — The Changcuters', tag: 'Guest Star', highlight: true },
-      { no: 21, time: '21.30 – 22.00', duration: '30 mnt', activity: 'Grand Closing Sriboga Festival 2027', tag: 'Stage' },
-    ],
-  },
-};
-
 export const RUN_PRIZES = [
   {
     category: '10K Men (Pria)',
@@ -234,14 +160,14 @@ export const FESTIVAL_ACTIVITIES = [
   {
     id: 'live-entertainment',
     title: 'Live Music & K-Pop Noraebang',
-    category: '6 Guest Stars • 2 Hari',
+    category: 'Special Surprise Guest Stars • 2 Hari',
     time: '29–30 Mei • Pagi & Malam',
     zone: 'Main Stage Sam Poo Kong',
     shortDesc:
-      'Day 1: Guyon Waton, Aftershine & Hendra Kumbara + Noraebang. Day 2: GME, Perunggu & The Changcuters!',
+      'Panggung musik spektakuler 2 hari penuh bersama deretan Guest Star spesial, Noraebang & K-Pop Community!',
     fullDesc:
-      'Panggung musik spektakuler selama 2 hari penuh! Hari Sabtu diramaikan Noraebang & K-Pop Community lalu malam puncak bersama Hendra Kumbara, Aftershine, dan Guyon Waton. Hari Minggu dibuka Good Morning Everyone (GME) dan ditutup meriah oleh Perunggu serta The Changcuters.',
-    highlights: ['Day 1: Guyon Waton, Aftershine, Hendra Kumbara', 'Day 2: GME, Perunggu, The Changcuters'],
+      'Panggung musik spektakuler selama 2 hari penuh! Hari Sabtu diramaikan Noraebang & K-Pop Community lalu konser malam spesial, dan hari Minggu ditutup meriah bersama penampilan Special Surprise Guest Stars.',
+    highlights: ['Special Surprise Guest Stars', 'Noraebang & K-Pop Community'],
     image: './images/activity-music.jpg',
     badge: '6 GUEST STARS',
     layoutClass: 'lg:col-span-7 min-h-[280px]',
@@ -391,9 +317,9 @@ export const GALLERY_ITEMS = [
   },
   {
     id: 'gal-4',
-    title: '6 Guest Star Spektakuler',
+    title: '6 Surprise Guest Stars Spektakuler',
     category: 'Stage',
-    caption: 'Guyon Waton, Aftershine, Hendra Kumbara, GME, Perunggu & The Changcuters.',
+    caption: 'Nantikan kejutan lineup spesial Day 1 & Day 2 di panggung utama Sam Poo Kong.',
     image: './images/activity-music.jpg',
     spanClass: 'md:col-span-4 aspect-[4/3] md:h-[260px]',
   },
@@ -453,7 +379,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: 'Siapa saja Guest Star dan Celebrity Chef yang hadir?',
-    a: 'Day 1 (Sabtu, 29 Mei) dimeriahkan Guyon Waton, Aftershine, dan Hendra Kumbara. Day 2 (Minggu, 30 Mei) menghadirkan Good Morning Everyone (GME), Perunggu, dan The Changcuters. Untuk Baking Demo akan hadir 2 celebrity chef yaitu Chef Achen dan Tintin Reyner!',
+    a: 'Untuk Guest Star Day 1 & Day 2 kami siapkan sebagai kejutan spesial (stay tuned di media sosial @sribogafestival)! Untuk Baking Demo akan hadir 2 celebrity chef ternama yaitu Chef Achen dan Tintin Reyner.',
   },
   {
     q: 'Berapa biaya tiket Sriboga Run dan apa saja hadiah podiumnya?',

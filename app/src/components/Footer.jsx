@@ -62,8 +62,8 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="#rundown" className="hover:text-festival-yellow transition-colors">
-                  Lineup &amp; Rundown
+                <a href="#guest-stars" className="hover:text-festival-yellow transition-colors">
+                  Guest Stars
                 </a>
               </li>
               <li>

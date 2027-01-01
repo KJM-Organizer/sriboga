@@ -10,7 +10,6 @@ export function AuthProvider({ children }) {
     try {
       const raw = localStorage.getItem(AUTH_STORAGE_KEY);
       const parsed = raw ? JSON.parse(raw) : null;
-      // Ignore legacy non-numeric demo IDs so user re-syncs cleanly with MySQL
       return parsed && typeof parsed.id === 'number' ? parsed : null;
     } catch {
       return null;
@@ -32,23 +31,12 @@ export function AuthProvider({ children }) {
     }
   }, [user]);
 
-  const login = async (userData) => {
-    const payload = {
-      name: userData.name.trim(),
-      email: userData.email.trim().toLowerCase(),
-      phone: userData.phone.trim(),
-    };
-
-    const res = await apiRequest('/auth/quick-access', {
-      method: 'POST',
-      body: JSON.stringify(payload),
-    });
-
+  const finishAuthSuccess = (apiUser) => {
     const dbUser = {
-      id: res.user.id,
-      name: res.user.name,
-      email: res.user.email,
-      phone: res.user.phone,
+      id: apiUser.id,
+      name: apiUser.name,
+      email: apiUser.email,
+      phone: apiUser.phone,
       loggedInAt: new Date().toISOString(),
     };
 
@@ -62,12 +50,44 @@ export function AuthProvider({ children }) {
     return dbUser;
   };
 
-  const loginAsDemo = async () => {
-    return login({
-      name: 'Nadya Pratama',
-      email: 'nadya.pratama@email.com',
-      phone: '081234567890',
+  const loginWithCredentials = async ({ email, password }) => {
+    const res = await apiRequest('/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({
+        email: email.trim().toLowerCase(),
+        password,
+      }),
     });
+    return finishAuthSuccess(res.user);
+  };
+
+  const registerAccount = async ({ name, email, phone, password }) => {
+    const res = await apiRequest('/auth/register', {
+      method: 'POST',
+      body: JSON.stringify({
+        name: name.trim(),
+        email: email.trim().toLowerCase(),
+        phone: phone.trim(),
+        password,
+      }),
+    });
+    return finishAuthSuccess(res.user);
+  };
+
+  const loginAsDemo = async () => {
+    try {
+      return await loginWithCredentials({
+        email: 'nadya.pratama@email.com',
+        password: 'password123',
+      });
+    } catch {
+      return registerAccount({
+        name: 'Nadya Pratama',
+        email: 'nadya.pratama@email.com',
+        phone: '081234567890',
+        password: 'password123',
+      });
+    }
   };
 
   const logout = () => {
@@ -98,7 +118,8 @@ export function AuthProvider({ children }) {
         openAuthModal: () => setAuthModalOpen(true),
         closeAuthModal,
         requireAuth,
-        login,
+        loginWithCredentials,
+        registerAccount,
         loginAsDemo,
         logout,
       }}
